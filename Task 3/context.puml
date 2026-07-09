@@ -1,0 +1,20 @@
+@startuml
+title Контекст Банка Стандарт
+top to bottom direction
+
+!include ./c4_templates/C4_Context.puml
+
+Person(frontOfficeEmployee, "Сотрудник фронт офиса", "Принимает заявки и обслуживает клиентов")
+Person(customer, "Клиент", "Обращается за открытием депозита")
+Person(callCenterEmployee, "Сотрудник колл-центра", "Принимает и обрабатывает заявки из кол-центра")
+
+System(bank, "IT Инфраструктура банка", "Обслуживает заявки на открытие депозитов")
+
+System_Ext(smsGateway, "СМС-шлюз", "Обрабатывает запросы на отправку смс")
+
+Rel(customer, bank, "Оставляет заявку на сайте банка на открытие депозита")
+Rel(frontOfficeEmployee, bank, "Заводит заявку на открытие депозита для бэк-офиса")
+Rel(callCenterEmployee, bank, "Заводит заявку на депозит для фронт-офиса")
+Rel(bank, smsGateway, "Запросы на отправку смс для подтверждений")
+
+@enduml
