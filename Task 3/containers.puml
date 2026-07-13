@@ -2,7 +2,7 @@
 title Контейнеры Банка Стандарт
 top to bottom direction
 
-!include ../c4_templates/C4_Container.puml
+!include ./c4_templates/C4_Container.puml
 
 Person(frontOfficeEmployee, "Сотрудник фронт офиса", "Принимает заявки и обслуживает клиентов")
 Person(customer, "Клиент", "Обращается за открытием депозита")
